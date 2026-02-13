@@ -7,8 +7,10 @@ const PhotoItem = ({ src }) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
-    // Gri Kutu (Placeholder)
-    <div className="w-full overflow-hidden rounded-xl border border-gray-100 bg-gray-200 min-h-[250px] relative">
+    // min-h-[250px] ve bg-gray-200 değerlerini sadece resim yüklenene kadar aktif tutuyoruz
+    <div className={`w-full overflow-hidden rounded-xl border border-gray-100 relative transition-all duration-500 ${
+      !isLoaded ? 'bg-gray-200 min-h-[250px]' : 'bg-transparent'
+    }`}>
       
       {/* Gerçek Resim */}
       <img
@@ -16,15 +18,15 @@ const PhotoItem = ({ src }) => {
         alt="Memory"
         loading="lazy"
         onLoad={() => setIsLoaded(true)}
-        // Resim yüklendiğinde opacity 0'dan 100'e çıkar (1 saniye sürer)
-        className={`w-full h-auto object-cover block transition-opacity duration-1000 ease-in-out ${
+        // Resim yüklendiğinde opacity 0'dan 100'e çıkar
+        // object-cover yerine h-auto block kullanarak resmin kendi oranını korumasını sağlıyoruz
+        className={`w-full h-auto block transition-opacity duration-1000 ease-in-out ${
           isLoaded ? 'opacity-100' : 'opacity-0'
         }`}
       />
     </div>
   );
 };
-
 // --------------------------------------------------------
 // ANA TIMELINE
 // --------------------------------------------------------
