@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  /* Mobildeki "arka plan" ile "uygulama" rengini eşitledik */
+  background-color: #ffffff; 
+  font-family: 'Quicksand', sans-serif;
+  /* Mobilde sayfayı aşağı çekince arkadan renk çıkmasını engeller */
+  overscroll-behavior: none; 
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* src/index.css EN ALTINA EKLE */
+
+@keyframes smoothAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tab-transition {
+  /* Animasyon 0.7 saniye sürsün, yumuşakça bitsin */
+  animation: smoothAppear 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; 
+}
