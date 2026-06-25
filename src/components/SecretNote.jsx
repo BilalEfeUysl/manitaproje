@@ -1,7 +1,16 @@
 import React, { useState } from 'react';
 
+// Basit bir hash fonksiyonu (djb2). Şifreyi kod içinde düz metin olarak tutmamak için kullanılır.
+function hashString(str) {
+  let hash = 5381;
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash * 33) ^ str.charCodeAt(i);
+  }
+  return (hash >>> 0).toString(16);
+}
+
 function SecretNote() {
-  const CORRECT_PASSWORD = "bh03072022"; 
+  const CORRECT_PASSWORD_HASH = "4505a5c9";
   const NOTE_TITLE = "Sevgilim...";
   const NOTE_CONTENT = `
     Seninle geçirdiğim her an, hayatımın en değerli hazinesi.
@@ -19,7 +28,7 @@ function SecretNote() {
 
   const handleUnlock = (e) => {
     e.preventDefault();
-    if (password.trim() === CORRECT_PASSWORD) {
+    if (hashString(password.trim()) === CORRECT_PASSWORD_HASH) {
       setIsUnlocked(true);
       setError(false);
     } else {

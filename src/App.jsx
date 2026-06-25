@@ -6,8 +6,9 @@ import SecretNote from './components/SecretNote';
 
 function App() {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [activeTab, setActiveTab] = useState('home'); 
-  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [activeTab, setActiveTab] = useState('home');
+  const [isAtTop, setIsAtTop] = useState(true);
+  const [isAtBottom, setIsAtBottom] = useState(false);
 
   const audioRef = useRef(null);
   const mainRef = useRef(null); 
@@ -31,16 +32,28 @@ function App() {
   }, []);
 
   const handleScroll = (e) => {
-    if (e.target.scrollTop > 300) {
-      setShowScrollTop(true);
-    } else {
-      setShowScrollTop(false);
-    }
+    const { scrollTop, scrollHeight, clientHeight } = e.target;
+    setIsAtTop(scrollTop <= 10);
+    setIsAtBottom(scrollTop + clientHeight >= scrollHeight - 10);
   };
+
+  useEffect(() => {
+    if (mainRef.current) {
+      const { scrollTop, scrollHeight, clientHeight } = mainRef.current;
+      setIsAtTop(scrollTop <= 10);
+      setIsAtBottom(scrollTop + clientHeight >= scrollHeight - 10);
+    }
+  }, [activeTab]);
 
   const scrollToTop = () => {
     if (mainRef.current) {
       mainRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const scrollToBottom = () => {
+    if (mainRef.current) {
+      mainRef.current.scrollTo({ top: mainRef.current.scrollHeight, behavior: 'smooth' });
     }
   };
 
@@ -134,13 +147,23 @@ function App() {
               </div>
             )}
 
-            <button
-              onClick={scrollToTop}
-              className={`fixed bottom-24 right-6 w-12 h-12 flex items-center justify-center bg-white/95 backdrop-blur-sm border border-pink-100 text-pink-500 rounded-full shadow-lg z-50 transition-all duration-500
-                ${showScrollTop ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 pointer-events-none'}`}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className="w-5 h-5"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" /></svg>
-            </button>
+            <div className="fixed bottom-[calc(63px+env(safe-area-inset-bottom))] right-6 z-50 w-12 h-[6.5rem]">
+              <button
+                onClick={scrollToTop}
+                className={`absolute top-0 right-0 w-12 h-12 flex items-center justify-center bg-white/65 backdrop-blur-sm border border-pink-100/65 text-pink-500 rounded-full shadow-md transition-all duration-500
+                  ${isAtTop ? 'opacity-0 pointer-events-none' : 'opacity-100'} ${isAtBottom ? 'translate-y-14' : 'translate-y-0'}`}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3.5 h-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" /></svg>
+              </button>
+
+              <button
+                onClick={scrollToBottom}
+                className={`absolute bottom-0 right-0 w-12 h-12 flex items-center justify-center bg-white/65 backdrop-blur-sm border border-pink-100/65 text-pink-500 rounded-full shadow-md transition-all duration-500
+                  ${isAtBottom ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-3.5 h-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+              </button>
+            </div>
           </main>
 
           <nav className="shrink-0 bg-white/95 backdrop-blur-lg border-t border-pink-50 flex justify-evenly items-center h-[calc(55px+env(safe-area-inset-bottom))] pt-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_20px_rgba(0,0,0,0.03)] z-40 rounded-t-[2rem]">
